@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>San Valentín ❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffd6e8,#ffe9f3,#fff6f9);
+    overflow: hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+  }
+
+  .card {
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    animation: fadeIn 1s ease;
+    position:relative;
+    z-index:2;
+  }
+
+  h2 { color:#ff4f81; }
+
+  button {
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    cursor:pointer;
+    background:#ff7aa8;
+    color:white;
+    transition:0.3s ease;
+  }
+
+  button:hover {
+    transform:scale(1.1);
+    background:#ff4f81;
+  }
+
+  @keyframes fadeIn {
+    from{opacity:0; transform:translateY(20px)}
+    to{opacity:1; transform:translateY(0)}
+  }
+
+  /* Flores flotando */
+  .flower {
+    position:absolute;
+    font-size:28px;
+    animation: float 12s linear infinite;
+    opacity:0.7;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh) rotate(0deg);} 
+    to { transform: translateY(-10vh) rotate(360deg);} 
+  }
+
+</style>
+</head>
+<body>
+
+<div id="flowers"></div>
+
+<div class="card" id="app">
+  <h2>Hola ❤️</h2>
+  <p>¿Yo te gusto?</p>
+  <button onclick="answerLike(true)">Sí</button>
+  <button onclick="answerLike(false)">No</button>
+</div>
+
+<script>
+let yesSize=1;
+
+// crear flores pastel
+const flowerIcons=["🌸","🌷","🌹","💐"];
+for(let i=0;i<25;i++){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(8+Math.random()*6)+"s";
+  f.textContent=flowerIcons[Math.floor(Math.random()*flowerIcons.length)];
+  document.getElementById("flowers").appendChild(f);
+}
+
+function answerLike(ans){
+  if(!ans) return; 
+  showDate();
+}
+
+function showDate(){
+  app.innerHTML=`
+    <h2>Perfecto 😍</h2>
+    <p>¿Qué día prefieres la cita?</p>
+    <button onclick="showLang()">Viernes 13</button>
+    <button onclick="showLang()">Sábado 14</button>
+  `;
+}
+
+function showLang(){
+  app.innerHTML=`
+    <h2>Otra cosa 💕</h2>
+    <p>¿Cómo prefieres la peli?</p>
+    <button onclick="valentin()">Doblada</button>
+    <button onclick="valentin()">Subtitulada</button>
+  `;
+}
+
+function valentin(){
+  app.innerHTML=`
+    <h2>Última pregunta ❤️</h2>
+    <p>¿Quieres ser mi Valentín?</p>
+    <button id="yesBtn" onclick="invite()">Sí</button>
+    <button onclick="growYes()">No</button>
+  `;
+}
+
+function growYes(){
+  yesSize+=0.3;
+  document.getElementById("yesBtn").style.transform=`scale(${yesSize})`;
+}
+
+function invite(){
+  app.innerHTML=`
+    <h2>✨ Invitación especial ✨</h2>
+    <p>
+    Entonces oficialmente estás invitada 💕<br><br>
+    A una cita conmigo para ir al cine 🎬🍿<br>
+    Prometo risas, abrazos y una noche bonita juntos ❤️
+    </p>
+  `;
+}
+</script>
+
+</body>
+</html>
